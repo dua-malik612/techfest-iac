@@ -1,0 +1,30 @@
+- name: Configure Tech Fest web servers
+  hosts: web
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Wait for SSH
+      ansible.builtin.wait_for_connection:
+    - name: Gather facts
+      ansible.builtin.setup:
+    - name: Update packages
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+        upgrade: dist
+        lock_timeout: 300
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        lock_timeout: 300
+    - name: Copy Tech Fest page
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+        mode: "0644"
+    - name: Start Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Fest</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0f1024;color:#fff;text-align:center}
+header{padding:64px 16px;background:linear-gradient(135deg,#4f46e5,#db2777)}
+h1{font-size:44px;margin:0 0 8px}
+.cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:32px 16px}
+.card{background:#1d1f40;border-radius:14px;padding:24px;width:220px}
+footer{padding:24px;color:#a5b4fc}
+</style>
+</head>
+<body>
+<header><h1>FJWU Tech Fest</h1><p>Code. Build. Innovate.</p></header>
+<section class="cards">
+<div class="card"><h3>Hackathon</h3><p>Build a solution in one day.</p></div>
+<div class="card"><h3>Speed Programming</h3><p>Solve problems against the clock.</p></div>
+<div class="card"><h3>Project Expo</h3><p>Show your best project.</p></div>
+</section>
+<footer>Served by: <b>{{ ansible_facts['hostname'] }}</b></footer>
+</body>
+</html>
